@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="ppck-ver" content="556710499fb5e0a5106abe0a469ff325" />
+  <title>Quiz Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+    }
+    .quiz-container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .option {
+      background: rgba(255,255,255,0.2);
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    #next-btn {
+      background: #fff;
+      color: #333;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+      display: none;
+    }
+    #score {
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1>General Knowledge Quiz</h1>
+    <p id="question"></p>
+    <div id="options"></div>
+    <button id="next-btn">Next</button>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    // Load questions from questions.json
+    async function fetchQuestions() {
+      const res = await fetch('questions.json');
+      return await res.json();
+    }
+
+    let questions = [];
+    let index = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('next-btn');
+    const scoreEl = document.getElementById('score');
+
+    function loadQuestion() {
+      const q = questions[index];
+      questionEl.textContent = q.q;
+      optionsEl.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const div = document.createElement('div');
+        div.textContent = opt;
+        div.className = 'option';
+        div.onclick = () => checkAnswer(i);
+        optionsEl.appendChild(div);
+      });
+      nextBtn.style.display = 'none';
+      scoreEl.textContent = '';
+    }
+
+    function checkAnswer(selected) {
+      const correct = questions[index].answer;
+      if (selected === correct) {
+        score++;
+        scoreEl.textContent = '✅ Correct!';
+      } else {
+        scoreEl.textContent = '❌ Wrong!';
+      }
+      nextBtn.style.display = 'block';
+    }
+
+    nextBtn.onclick = () => {
+      index++;
+      if (index < questions.length) {
+        loadQuestion();
+      } else {
+        questionEl.textContent = 'Quiz Completed!';
+        optionsEl.innerHTML = '';
+        scoreEl.textContent = `🎯 Your Score: ${score}/${questions.length}`;
+        nextBtn.style.display = 'none';
+      }
+    };
+
+    // Initialize
+    fetchQuestions().then(data => {
+      questions = data;
+      loadQuestion();
+    });
+  </script>
+
+  <!-- 💰 PopCash Script -->
+  <!--
+  <script data-cfasync="false" src="https://publisherconfig.popcash.net/pop.js"></script>
+  <script>
+    popcash(popcash_pub = "YOUR_USER_ID_HERE");
+  </script>
+  -->
+</body>
+</html>

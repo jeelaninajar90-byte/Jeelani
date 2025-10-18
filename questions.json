@@ -1,0 +1,7 @@
+[
+  {"q":"What is the capital of India?","options":["Mumbai","Delhi","Kolkata","Chennai"],"answer":1},
+  {"q":"Who invented the telephone?","options":["Edison","Graham Bell","Newton","Tesla"],"answer":1},
+  {"q":"Fastest land animal?","options":["Cheetah","Tiger","Leopard","Lion"],"answer":0},
+  {"q":"Which gas do humans exhale?","options":["Oxygen","Carbon Dioxide","Nitrogen","Hydrogen"],"answer":1},
+  {"q":"Which is the largest continent?","options":["Africa","Asia","Europe","Australia"],"answer":1}
+]
